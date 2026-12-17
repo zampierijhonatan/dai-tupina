@@ -1207,6 +1207,11 @@ footer {
     transition: none !important;
   }
 }
+
+/* Evita que o cabeçalho fixo cubra o título ao clicar no menu */
+html {
+  scroll-padding-top: 40px;
+}
 </style>
 </head>
 <body>
@@ -1403,7 +1408,7 @@ footer {
             </div>
             <div class="who">
               <div class="av">BM</div>
-              <div><b>Bruna M.</b><small>Avaliação do Google</small></div>
+              <div><b>Bruna M.</b><small>Depoimento de exemplo</small></div>
             </div>
           </article>
 
@@ -1414,7 +1419,7 @@ footer {
             </div>
             <div class="who">
               <div class="av">PA</div>
-              <div><b>Priscila A.</b><small>Avaliação do Google</small></div>
+              <div><b>Priscila A.</b><small>Depoimento de exemplo</small></div>
             </div>
           </article>
 
@@ -1425,7 +1430,7 @@ footer {
             </div>
             <div class="who">
               <div class="av">TC</div>
-              <div><b>Thaís C.</b><small>Avaliação do Google</small></div>
+              <div><b>Thaís C.</b><small>Depoimento de exemplo</small></div>
             </div>
           </article>
 
@@ -1436,7 +1441,7 @@ footer {
             </div>
             <div class="who">
               <div class="av">CR</div>
-              <div><b>Camila R.</b><small>Avaliação do Google</small></div>
+              <div><b>Camila R.</b><small>Depoimento de exemplo</small></div>
             </div>
           </article>
 
@@ -1447,7 +1452,7 @@ footer {
             </div>
             <div class="who">
               <div class="av">LF</div>
-              <div><b>Larissa F.</b><small>Avaliação do Google</small></div>
+              <div><b>Larissa F.</b><small>Depoimento de exemplo</small></div>
             </div>
           </article>
         </div>
@@ -1657,6 +1662,35 @@ document.querySelectorAll(".js-wa").forEach(function (el) {
       setActive(closest);
     }, 60);
   }, { passive: true });
+
+  /* Passa sozinho a cada 5s. Pausa com mouse/foco em cima, fora da tela,
+     e espera 10s depois que a pessoa toca ou usa as setas. */
+  var shell = track.closest(".carousel-shell") || track;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var hovering = false, visible = false, waitUntil = 0;
+
+  function userActed() { waitUntil = Date.now() + 10000; }
+
+  shell.addEventListener("pointerenter", function (e) {
+    if (e.pointerType === "mouse") hovering = true;
+  });
+  shell.addEventListener("pointerleave", function () { hovering = false; });
+  ["pointerdown", "touchstart", "touchmove", "wheel", "keydown"].forEach(function (ev) {
+    shell.addEventListener(ev, userActed, { passive: true });
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+    }, { threshold: 0.4 }).observe(shell);
+  }
+
+  setInterval(function () {
+    if (!visible || hovering || document.hidden || reduce.matches) return;
+    if (Date.now() < waitUntil || shell.querySelector(":focus-visible")) return;
+    var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    scrollToCard(atEnd ? 0 : activeIdx + 1);
+  }, 5000);
 })();
 </script>
 </body>
