@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dai Tupiná Studio Nail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* Dai Tupiná Studio Nail — site-modelo personalizado (demonstração para prospecção).
+   Nicho: alongamento e cuidado de unhas. Paleta "café aconchegante": caramelo sobre creme latte.
+   Layout: coluna única no celular, seções largas no desktop. Agendamento pelo WhatsApp. */
+:root{
+  --ink:#2c211c;        /* espresso */
+  --bg:#f5eee4;         /* creme latte */
+  --surface:#fffdf9;
+  --accent:#a97140;     /* caramelo, cor da marca */
+  --accent-ink:#fff;
+  --soft:#ece0cf;
+  --muted:#8a7a6c;
+  --line:#e7dac8;
+  --display:"Playfair Display",Georgia,serif;
+  --body:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#f0e7dd;--bg:#1b1511;--surface:#251d17;--accent:#d79a63;--accent-ink:#241812;
+    --soft:#352a21;--muted:#b3a393;--line:#372b22;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#f0e7dd;--bg:#1b1511;--surface:#251d17;--accent:#d79a63;--accent-ink:#241812;
+  --soft:#352a21;--muted:#b3a393;--line:#372b22;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--body);font-weight:700;font-size:1rem;
+  padding:14px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-wa{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn svg{width:19px;height:19px;flex:none}
+
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:var(--display);font-size:1.3rem;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.brand span{color:var(--accent)}
+.nav-links{display:none;gap:28px;font-weight:700;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.bar .btn{padding:10px 18px;font-size:.92rem}
+@media(min-width:820px){.nav-links{display:flex}}
+
+.hero-grid{display:grid;gap:34px;padding:52px 0 60px;align-items:center}
+@media(min-width:820px){.hero-grid{grid-template-columns:1.05fr .95fr;padding:72px 0 80px;gap:48px}}
+.hero h1{font-size:clamp(2.5rem,6.6vw,4.1rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{font-size:1.18rem;color:var(--muted);max-width:32ch;margin:20px 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.hero-meta b{font-family:var(--display);font-size:1.5rem;font-weight:600;display:block}
+.hero-meta small{color:var(--muted);font-size:.82rem}
+.hero-art{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 78% 12%,color-mix(in srgb,var(--accent) 40%,transparent),transparent 60%),
+    linear-gradient(150deg,var(--soft),color-mix(in srgb,var(--accent) 22%,var(--surface)));
+  display:flex;align-items:flex-end;padding:22px}
+.hero-art .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:clamp(5rem,15vw,8.5rem);font-style:italic;
+  color:color-mix(in srgb,var(--accent) 52%,transparent);user-select:none}
+.hero-art .tag{background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;
+  padding:9px 15px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+
+section{padding:62px 0}
+.sec-head{max-width:42ch;margin:0 0 36px}
+.sec-head h2{font-size:clamp(2rem,4.6vw,2.9rem)}
+.sec-head p{color:var(--muted);font-size:1.08rem;margin:14px 0 0}
+
+.svc{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.svc{grid-template-columns:1fr 1fr}}
+.svc-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.svc-card h3{font-size:1.16rem;font-weight:600}
+.svc-card p{margin:5px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.svc-price{font-family:var(--display);font-weight:600;font-size:1.12rem;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc-note{color:var(--muted);font-size:.86rem;margin:22px 0 0}
+
+.gal{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal div{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  color:color-mix(in srgb,var(--muted) 85%,transparent);font-size:.78rem;font-weight:700;text-align:center;padding:8px}
+.gal .g1{background:linear-gradient(160deg,var(--soft),var(--surface))}
+.gal .g2{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),var(--surface))}
+.gal .g3{background:linear-gradient(200deg,var(--soft),color-mix(in srgb,var(--accent) 16%,var(--surface)))}
+.gal .g4{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 26%,var(--surface)),var(--soft))}
+
+.about{display:grid;gap:36px;align-items:center}
+@media(min-width:820px){.about{grid-template-columns:1fr 1fr}}
+.about-art{aspect-ratio:5/4;border-radius:20px;border:1px solid var(--line);
+  background:radial-gradient(90% 80% at 20% 20%,var(--soft),transparent 70%),
+  linear-gradient(160deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),var(--surface))}
+.about p{font-size:1.08rem;color:var(--muted);margin:0 0 16px}
+.about p strong{color:var(--ink);font-weight:700}
+
+.quotes{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:720px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.quote p{margin:0 0 16px;font-size:1.02rem}
+.quote .who{display:flex;align-items:center;gap:11px}
+.quote .av{width:38px;height:38px;border-radius:999px;background:var(--soft);flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:.95rem}
+.quote .who b{font-size:.92rem}
+.quote .who small{color:var(--muted);font-size:.8rem;display:block}
+.stars{color:var(--accent);letter-spacing:2px;margin:0 0 12px;font-size:.9rem}
+
+.visit{display:grid;gap:28px}
+@media(min-width:820px){.visit{grid-template-columns:1fr 1fr}}
+.info-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info-row:last-child{border-bottom:0}
+.info-row svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:2px}
+.info-row b{display:block;font-size:1rem}
+.info-row span{color:var(--muted);font-size:.95rem}
+.info-row a{color:var(--accent);text-decoration:none;font-weight:700}
+.map{border-radius:18px;border:1px solid var(--line);min-height:260px;
+  background:repeating-linear-gradient(45deg,var(--surface),var(--surface) 12px,var(--soft) 12px,var(--soft) 24px);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:.86rem}
+
+.cta-band{background:var(--accent);color:var(--accent-ink);border-radius:24px;padding:48px 32px;text-align:center}
+.cta-band h2{font-size:clamp(2rem,5vw,3rem);color:var(--accent-ink)}
+.cta-band p{opacity:.92;max-width:40ch;margin:14px auto 26px;font-size:1.1rem}
+.cta-band .btn-wa{background:var(--surface);color:var(--accent)}
+
+footer{padding:46px 0 120px;border-top:1px solid var(--line);margin-top:20px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.foot .brand{font-size:1.18rem}
+.foot-links{display:flex;gap:18px;color:var(--muted);font-weight:700;font-size:.92rem}
+.foot-links a{text-decoration:none}
+.demo-note{margin-top:26px;font-size:.82rem;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px 16px;display:inline-block}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.dock .btn{width:100%;justify-content:center}
+@media(min-width:820px){.dock{display:none}footer{padding-bottom:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#inicio" class="brand">Dai Tupiná <span>Studio Nail</span></a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#depoimentos">Avaliações</a>
+      <a href="#visita">Onde fica</a>
+    </nav>
+    <a class="btn btn-wa" id="nav-wa" href="#">Agendar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Studio de unhas · Centro de Amparo</p>
+        <h1>Unhas com acabamento <em>fino e natural</em>.</h1>
+        <p class="lead">Alongamento, blindagem e esmaltação em gel, num cantinho aconchegante com café por conta da casa.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" id="hero-wa" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.69 5.522l-.999 3.648 3.808-.869zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            Agendar pelo WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>5,0★</b><small>102 avaliações no Google</small></div>
+          <div><b>Seg–Sáb</b><small>8h às 19h</small></div>
+          <div><b>Café</b><small>cortesia da casa</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="mono">D</div>
+        <span class="tag">Troque por uma foto dos seus trabalhos</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Serviços e preços</p>
+        <h2>Tudo com hora marcada</h2>
+        <p>Os valores abaixo são o ponto de partida. O preço final depende do tamanho e do acabamento que você quer — confirme no WhatsApp.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-card"><div><h3>Alongamento em gel</h3><p>Molde ou tips, acabamento fino e natural.</p></div><div class="svc-price">a partir de R$ 150</div></div>
+        <div class="svc-card"><div><h3>Alongamento em fibra</h3><p>Leve e resistente, para o dia a dia.</p></div><div class="svc-price">a partir de R$ 140</div></div>
+        <div class="svc-card"><div><h3>Manutenção</h3><p>Retoque a cada 3 ou 4 semanas.</p></div><div class="svc-price">R$ 100</div></div>
+        <div class="svc-card"><div><h3>Blindagem de unhas</h3><p>Fortalece e protege a unha natural.</p></div><div class="svc-price">R$ 80</div></div>
+        <div class="svc-card"><div><h3>Esmaltação em gel</h3><p>Brilho e cor que duram semanas.</p></div><div class="svc-price">R$ 65</div></div>
+        <div class="svc-card"><div><h3>Spa dos pés</h3><p>Hidratação, cutícula e esmaltação.</p></div><div class="svc-price">R$ 70</div></div>
+      </div>
+      <p class="svc-note">Serviços e preços de exemplo, para você conferir e ajustar aos seus.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Galeria</p><h2>Trabalhos recentes</h2></div>
+      <div class="gal">
+        <div class="g1">Suas fotos aqui</div>
+        <div class="g2">Alongamentos</div>
+        <div class="g3">Nail art</div>
+        <div class="g4">O cantinho</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <div class="about-art"></div>
+      <div>
+        <p class="eyebrow">Sobre o studio</p>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:18px">Um cantinho só seu, com café na mão</h2>
+        <p>No <strong>Dai Tupiná Studio Nail</strong>, cada atendimento é no seu tempo, num ambiente aconchegante e caprichado, do jeitinho que as clientes adoram marcar.</p>
+        <p>A especialidade é alongamento com acabamento fino e natural, feito com calma e capricho. É só chegar, pegar um café e relaxar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Avaliações</p><h2>Nota 5,0 no Google, com 102 avaliações</h2></div>
+      <div class="quotes">
+        <div class="quote"><div class="stars">★★★★★</div><p>"Minhas unhas nunca ficaram tão naturais. Ambiente lindo e aconchegante."</p><div class="who"><div class="av">BM</div><div><b>Bruna M.</b><small>Avaliação do Google</small></div></div></div>
+        <div class="quote"><div class="stars">★★★★★</div><p>"Atendimento no horário, caprichosa demais e ainda com cafezinho. Virei cliente fiel."</p><div class="who"><div class="av">PA</div><div><b>Priscila A.</b><small>Avaliação do Google</small></div></div></div>
+        <div class="quote"><div class="stars">★★★★★</div><p>"A manutenção dura semanas sem descolar. Recomendo de olhos fechados."</p><div class="who"><div class="av">TC</div><div><b>Thaís C.</b><small>Avaliação do Google</small></div></div></div>
+      </div>
+      <p class="svc-note">Textos de exemplo. Dá para usar avaliações reais do seu Google quando o site for ao ar.</p>
+    </div>
+  </section>
+
+  <section id="visita">
+    <div class="wrap visit">
+      <div>
+        <p class="eyebrow">Onde fica</p>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:20px">Venha nos visitar</h2>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Endereço</b><span>R. Treze de Maio, 100 — Centro, Amparo — SP</span></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>Horário</b><span>Segunda a sábado, 8h às 19h</span></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          <div><b>Instagram</b><a href="https://www.instagram.com/daitupina.unhas" target="_blank" rel="noopener">@daitupina.unhas</a></div>
+        </div>
+        <a class="btn btn-wa" id="visit-wa" href="#" style="margin-top:24px">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.69 5.522l-.999 3.648 3.808-.869zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+      </div>
+      <div class="map">Mapa do Google entra aqui</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Bora marcar suas unhas?</h2>
+        <p>Escolha o serviço e o melhor dia. A gente confirma seu horário na hora, pelo WhatsApp.</p>
+        <a class="btn btn-wa" id="band-wa" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.69 5.522l-.999 3.648 3.808-.869zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Agendar agora
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#inicio" class="brand">Dai Tupiná <span>Studio Nail</span></a>
+      <div class="foot-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#visita">Onde fica</a>
+        <a href="https://www.instagram.com/daitupina.unhas" target="_blank" rel="noopener">Instagram</a>
+        <a id="foot-wa" href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="demo-note">Modelo de demonstração feito por Jhonatan. Nome, endereço, horário e Instagram são reais; preços, fotos e depoimentos são de exemplo. Falta inserir o WhatsApp.</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-wa" id="dock-wa" href="#">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.69 5.522l-.999 3.648 3.808-.869zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    Agendar pelo WhatsApp
+  </a>
+</div>
+
+<script>
+/* Antes de mostrar para a Daiane: troque PLACEHOLDER pelo WhatsApp dela,
+   no formato 55 + DDD + número (só dígitos). O número está no Instagram @daitupina.unhas. */
+var WHATSAPP = "55DDDNUMERO";   /* <-- trocar pelo número real da Daiane */
+var MENSAGEM = "Olá! Vim pelo site e gostaria de agendar um horário no Dai Tupiná Studio Nail.";
+var configurado = /^55\d{10,11}$/.test(WHATSAPP);
+var link = configurado ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM)
+                       : "https://www.instagram.com/daitupina.unhas";
+["nav-wa","hero-wa","visit-wa","band-wa","foot-wa","dock-wa"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el){ el.href=link; el.target="_blank"; el.rel="noopener"; }
+});
+</script>
+</body>
+</html>
