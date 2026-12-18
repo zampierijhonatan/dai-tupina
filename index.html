@@ -310,11 +310,15 @@ section {
   max-width: 46ch;
 }
 
-/* HERO — PRIMEIRA IMPRESSÃO 100% FECHADA NA PRIMEIRA TELA (100svh) */
+/* HERO — PRIMEIRA IMPRESSÃO 100% FECHADA EM TODOS OS CELULARES
+   .hero usa 100lvh (cobre até atrás da barra flutuante do Safari iOS sem vazar a seção de baixo)
+   .hero-grid usa 100svh (mantém todo o conteúdo centralizado na área útil acima da barra) */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  min-height: 100vh;
+  min-height: 100lvh;
   padding-block: 0;
   background:
     radial-gradient(85% 55% at 95% 0%, rgba(182, 137, 69, 0.14), transparent 62%),
@@ -1163,6 +1167,7 @@ footer {
   }
 
   .hero {
+    min-height: calc(100svh - 70px);
     padding-block: 0;
   }
 
