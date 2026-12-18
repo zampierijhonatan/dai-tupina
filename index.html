@@ -276,7 +276,7 @@ header {
 
 /* SEÇÕES BEM SEPARADAS */
 section {
-  padding-block: 44px;
+  padding-block: 52px;
 }
 
 .section-alt {
@@ -310,7 +310,7 @@ section {
   max-width: 46ch;
 }
 
-/* HERO — PRIMEIRA IMPRESSÃO 100% FECHADA USANDO 100dvh (SEM ESPAÇO SOBRANDO E SEM VAZAR NO SAFARI) */
+/* HERO — PRIMEIRA IMPRESSÃO 100% FECHADA NA PRIMEIRA TELA (100svh) */
 .hero {
   position: relative;
   isolation: isolate;
@@ -351,12 +351,11 @@ section {
 
 .hero-grid {
   min-height: calc(100svh - 62px);
-  min-height: calc(100dvh - 62px);
-  padding-block: clamp(16px, 3dvh, 28px) calc(22px + env(safe-area-inset-bottom));
+  padding-block: clamp(16px, 3svh, 28px) clamp(20px, 3.4svh, 32px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(18px, 3dvh, 28px);
+  gap: clamp(20px, 3.4svh, 30px);
 }
 
 /* Foto do letreiro em HD inteira no topo da primeira tela no mobile */
