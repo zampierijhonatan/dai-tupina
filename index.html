@@ -1400,42 +1400,42 @@ footer {
           <summary><h3>Alongamento em Fibra</h3><span class="svc-toggle" aria-hidden="true"></span></summary>
           <div class="svc-info">
             <p>Acabamento fino, natural e resistente no formato ideal para você.</p>
-            <a class="svc-action js-wa" href="#" aria-label="Consultar Alongamento em Fibra pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="svc-action js-wa" href="#" data-wa-msg="Olá, Daiane! Vim pelo site e gostaria de consultar valores e horários para Alongamento em Fibra." aria-label="Consultar Alongamento em Fibra pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </details>
         <details class="svc-card">
           <summary><h3>Molde F1 &amp; Soft Gel</h3><span class="svc-toggle" aria-hidden="true"></span></summary>
           <div class="svc-info">
             <p>Estrutura leve e simétrica com aspecto natural desde a primeira sessão.</p>
-            <a class="svc-action js-wa" href="#" aria-label="Consultar Molde F1 &amp; Soft Gel pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="svc-action js-wa" href="#" data-wa-msg="Olá, Daiane! Vim pelo site e gostaria de consultar valores e horários para Molde F1 / Soft Gel." aria-label="Consultar Molde F1 &amp; Soft Gel pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </details>
         <details class="svc-card">
           <summary><h3>Banho de Gel</h3><span class="svc-toggle" aria-hidden="true"></span></summary>
           <div class="svc-info">
             <p>Proteção e reforço sobre a unha natural, para crescer forte e alinhada.</p>
-            <a class="svc-action js-wa" href="#" aria-label="Consultar Banho de Gel pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="svc-action js-wa" href="#" data-wa-msg="Olá, Daiane! Vim pelo site e gostaria de consultar valores e horários para Banho de Gel." aria-label="Consultar Banho de Gel pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </details>
         <details class="svc-card">
           <summary><h3>Esmaltação em Gel</h3><span class="svc-toggle" aria-hidden="true"></span></summary>
           <div class="svc-info">
             <p>Brilho impecável e cor que dura semanas sem descascar.</p>
-            <a class="svc-action js-wa" href="#" aria-label="Consultar Esmaltação em Gel pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="svc-action js-wa" href="#" data-wa-msg="Olá, Daiane! Vim pelo site e gostaria de consultar valores e horários para Esmaltação em Gel." aria-label="Consultar Esmaltação em Gel pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </details>
         <details class="svc-card">
           <summary><h3>Manutenção</h3><span class="svc-toggle" aria-hidden="true"></span></summary>
           <div class="svc-info">
             <p>Retoque estrutural ou troca de esmaltação para manter tudo perfeito.</p>
-            <a class="svc-action js-wa" href="#" aria-label="Consultar Manutenção pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="svc-action js-wa" href="#" data-wa-msg="Olá, Daiane! Vim pelo site e gostaria de agendar uma Manutenção." aria-label="Consultar Manutenção pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </details>
         <details class="svc-card">
           <summary><h3>Nail Art &amp; Noivas</h3><span class="svc-toggle" aria-hidden="true"></span></summary>
           <div class="svc-info">
             <p>Francesinha, babyboomer, brilho magnético e detalhes exclusivos.</p>
-            <a class="svc-action js-wa" href="#" aria-label="Consultar Nail Art &amp; Noivas pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="svc-action js-wa" href="#" data-wa-msg="Olá, Daiane! Vim pelo site e gostaria de consultar opções e horários para Nail Art / Noivas." aria-label="Consultar Nail Art &amp; Noivas pelo WhatsApp">Consultar pelo WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </details>
       </div>
@@ -1673,11 +1673,13 @@ footer {
 </div>
 
 <script>
-/* Link oficial do WhatsApp Business da bio do Instagram @daitupina.unhas */
-var WHATSAPP_LINK = "https://wa.me/message/FGYTQBJHZSXGL1";
+/* WhatsApp oficial do Daiane Tupiná Studio Nail com mensagem pré-preenchida por contexto */
+var WHATSAPP_NUM = "5519990186327";
+var WHATSAPP_MSG_PADRAO = "Olá, Daiane! Vim pelo site e gostaria de agendar um horário no studio.";
 
 document.querySelectorAll(".js-wa").forEach(function (el) {
-  el.href = WHATSAPP_LINK;
+  var msg = el.getAttribute("data-wa-msg") || WHATSAPP_MSG_PADRAO;
+  el.href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msg);
   el.target = "_blank";
   el.rel = "noopener";
 });
