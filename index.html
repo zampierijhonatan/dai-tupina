@@ -504,6 +504,44 @@ section {
 .portfolio-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
 .portfolio-callout .sec-head { margin-bottom: 0; }
 
+/* A assinatura e os filetes circulares retomam o letreiro do studio. */
+.brand-lockup { display: inline-flex; flex-direction: column; gap: 7px; }
+.brand-name { display: inline-flex; align-items: baseline; gap: 6px; }
+.brand-descriptor {
+  font-family: var(--body);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.portfolio-callout {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--marsala);
+  color: var(--bg);
+}
+.portfolio-callout::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(223, 199, 157, 0.22);
+  border-radius: 50%;
+  right: -90px;
+  bottom: -120px;
+}
+.portfolio-callout h2 { color: var(--bg); }
+.portfolio-callout .sec-head h2 em,
+.portfolio-callout .eyebrow { color: var(--gold-light); }
+.portfolio-callout .sec-head p:not(.eyebrow) { color: #F0DFDB; }
+.portfolio-callout .services-link { color: var(--bg); }
+.portfolio-callout a:focus-visible { outline-color: var(--gold-light); }
+
 /* SOBRE */
 .about {
   display: grid;
@@ -1175,16 +1213,35 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
   .brand-first { font-size: 1.1rem; }
   .brand-script { font-size: 1.6rem; }
   section { padding-block: 48px; }
-  .hero { padding-block: 48px 42px; background: var(--bg); }
-  .hero-grid { display: block; }
-  .hero .eyebrow { font-size: 0.63rem; letter-spacing: 0.12em; margin-bottom: 20px; color: var(--muted); }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: 48px 42px;
+    background: radial-gradient(ellipse at 100% 0%, #EEE0CE 0%, transparent 65%), var(--bg);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 240px;
+    height: 240px;
+    right: -115px;
+    top: -145px;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-grid { display: block; max-width: 608px; }
+  .hero .eyebrow { font-size: 0.6rem; letter-spacing: 0.1em; margin-bottom: 20px; color: #8C652F; }
   .eyebrow::before { content: none; }
+  .hero .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--gold); }
   .hero h1 { font-size: clamp(2.35rem, 10vw, 3.5rem); line-height: 1.08; max-width: 16ch; }
   .hero p.lead { font-size: 0.93rem; line-height: 1.7; margin: 20px 0 28px; max-width: 33ch; }
   .hero-cta { flex-direction: column; align-items: stretch; gap: 6px; }
   .hero-cta .btn { width: 100%; min-height: 52px; font-size: 0.88rem; }
   .hero-art { display: none; }
-  .hero-meta { display: block; background: none; border: 0; border-radius: 0; box-shadow: none; margin-top: 24px; padding: 20px 0 0; border-top: 1px solid var(--line); text-align: left; }
+  .hero-meta { display: block; background: none; border: 0; border-radius: 0; box-shadow: none; margin-top: 24px; padding: 20px 0 0; border-top: 1px solid var(--gold-light); text-align: left; }
   .hero-meta > div:first-child { display: flex; align-items: center; gap: 10px; padding: 0; }
   .hero-meta > div:not(:first-child) { display: none; }
   .hero-meta > div::after { content: none !important; }
@@ -1205,6 +1262,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
   .carousel-track { margin-inline: -24px; padding-inline: 24px; }
   .quote { scroll-margin-left: 24px; }
   .dock { padding-inline: 24px; }
+  .portfolio-callout { padding: 28px 24px; }
   footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 359px) {
@@ -1219,8 +1277,10 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
 <header>
   <div class="wrap bar">
     <a href="#inicio" class="brand" aria-label="Daiane Tupiná Studio Nail">
-      <span class="brand-first">Daiane</span>
-      <span class="brand-script">Tupiná</span>
+      <span class="brand-lockup">
+        <span class="brand-name"><span class="brand-first">Daiane</span><span class="brand-script">Tupiná</span></span>
+        <span class="brand-descriptor">Studio Nail · Beauty &amp; Academy</span>
+      </span>
     </a>
     <nav class="nav-links" aria-label="Navegação principal">
       <a href="#servicos">Serviços</a>
@@ -1240,7 +1300,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Nail Designer · Amparo, SP</p>
+        <p class="eyebrow">Nail Designer Master · Amparo, SP</p>
         <h1>Unhas com <em>naturalidade e durabilidade</em>.</h1>
         <p class="lead">Alongamento e gel com acabamento fino e delicado, feitos para você.</p>
         <div class="hero-cta">
