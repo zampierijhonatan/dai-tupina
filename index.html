@@ -12,22 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Daiane Tupiná Studio Nail — Mobile-First Light Luxury Identity
-   Paleta inspirada no Instagram real (@daitupina.unhas) e no studio na Galeria 13:
-   Porcelana clara + Champagne + Marsala profundo + Dourado escovado. */
+   Assinatura visual inspirada no letreiro iluminado e no studio na Galeria 13:
+   Porcelana clara + Champagne + Marsala profundo + Halo/filetes dourados. */
 :root {
-  --bg: #FAF6F1;           /* porcelana quente (boiserie clara do studio) */
-  --bg-alt: #F3EAE0;       /* champagne suave para alternância de seções */
-  --surface: #FFFFFF;      /* cartões limpos e iluminados */
-  --marsala: #631D2D;      /* marsala/vinho característico da identidade dela */
+  --bg: #FAF6F1;
+  --bg-alt: #F3EAE0;
+  --surface: #FFFFFF;
+  --marsala: #631D2D;
   --marsala-dark: #4B1320;
-  --marsala-soft: #F7ECEF; /* blush marsala delicado */
-  --gold: #B68945;         /* dourado metálico da fachada/parede */
-  --gold-light: #DFC79D;   /* filetes e ornamentos */
-  --ink: #2B1F22;          /* texto principal escuro quente */
-  --muted: #6E5D61;        /* texto secundário refinado */
-  --line: #EAE0D6;         /* divisores delicados */
+  --marsala-soft: #F7ECEF;
+  --gold: #B68945;
+  --gold-deep: #8C652F;
+  --gold-light: #DFC79D;
+  --ink: #2B1F22;
+  --muted: #6E5D61;
+  --line: #EAE0D6;
   --shadow-sm: 0 4px 16px rgba(75, 19, 32, 0.05);
-  --shadow-md: 0 12px 32px rgba(75, 19, 32, 0.08);
+  --shadow-md: 0 14px 34px rgba(75, 19, 32, 0.10);
   --display: "Cormorant Garamond", Georgia, serif;
   --script: "Great Vibes", cursive;
   --body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -40,6 +41,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
 }
@@ -64,6 +66,11 @@ a {
   color: inherit;
 }
 
+a:focus-visible, summary:focus-visible, button:focus-visible {
+  outline: 2px solid var(--marsala);
+  outline-offset: 3px;
+}
+
 h1, h2, h3 {
   font-family: var(--display);
   font-weight: 600;
@@ -73,7 +80,6 @@ h1, h2, h3 {
   color: var(--ink);
 }
 
-/* Container consistente: nunca sobrescrever padding-inline! */
 .wrap {
   width: 100%;
   max-width: 1080px;
@@ -81,23 +87,25 @@ h1, h2, h3 {
   padding-inline: 22px;
 }
 
-/* Tipografia auxiliar */
+/* Eyebrow refinado com filete dourado */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.72rem;
+  gap: 10px;
+  font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-deep);
   font-weight: 700;
   margin: 0 0 10px;
 }
 
 .eyebrow::before {
-  content: "✦";
-  font-size: 0.7rem;
-  color: var(--gold);
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--gold);
+  flex: none;
 }
 
 /* Botões */
@@ -108,14 +116,14 @@ h1, h2, h3 {
   gap: 9px;
   font-family: var(--body);
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   min-height: 48px;
   padding: 12px 22px;
   border-radius: 999px;
   border: 0;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -123,15 +131,10 @@ h1, h2, h3 {
   transform: scale(0.98);
 }
 
-.btn:focus-visible {
-  outline: 2px solid var(--marsala);
-  outline-offset: 3px;
-}
-
 .btn-wa {
   background: var(--marsala);
   color: #FFFFFF;
-  box-shadow: 0 8px 20px rgba(99, 29, 45, 0.22);
+  box-shadow: 0 8px 20px rgba(99, 29, 45, 0.18);
 }
 
 .btn-wa:hover {
@@ -156,7 +159,24 @@ h1, h2, h3 {
   flex: none;
 }
 
-/* Header mobile-first */
+.services-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--marsala);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-light);
+  padding-bottom: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.services-link:hover {
+  border-bottom-color: var(--marsala);
+}
+
+/* HEADER */
 header {
   position: sticky;
   top: 0;
@@ -176,16 +196,25 @@ header {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
   text-decoration: none;
   line-height: 1;
 }
 
+.brand-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
 .brand-first {
   font-family: var(--display);
-  font-size: 1.25rem;
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -194,10 +223,19 @@ header {
 
 .brand-script {
   font-family: var(--script);
-  font-size: 1.75rem;
+  font-size: 1.62rem;
   font-weight: 400;
   color: var(--marsala);
-  line-height: 0.8;
+  line-height: 0.78;
+}
+
+.brand-descriptor {
+  font-family: var(--body);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .nav-links {
@@ -217,16 +255,28 @@ header {
   color: var(--marsala);
 }
 
-.bar .btn {
+.header-services {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--marsala);
+  text-decoration: none;
+}
+
+.header-booking {
+  display: none;
   min-height: 38px;
-  padding: 8px 16px;
+  padding: 8px 18px;
   font-size: 0.84rem;
   box-shadow: none;
 }
 
-/* Seções: ritmo compacto e respirável no mobile */
+/* SEÇÕES BEM SEPARADAS */
 section {
-  padding-block: 38px;
+  padding-block: 52px;
 }
 
 .section-alt {
@@ -240,11 +290,11 @@ section {
 }
 
 .sec-head {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .sec-head h2 {
-  font-size: clamp(1.85rem, 6.5vw, 2.75rem);
+  font-size: clamp(1.9rem, 6.8vw, 2.75rem);
   letter-spacing: -0.01em;
 }
 
@@ -255,28 +305,99 @@ section {
 
 .sec-head p {
   color: var(--muted);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   margin: 10px 0 0;
-  max-width: 48ch;
+  max-width: 46ch;
 }
 
-/* HERO */
+/* HERO — PRIMEIRA IMPRESSÃO 100% FECHADA NA PRIMEIRA TELA (100svh) */
 .hero {
-  padding-block: 24px 36px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 0;
   background:
-    radial-gradient(90% 60% at 95% 0%, rgba(182, 137, 69, 0.12), transparent 65%),
-    radial-gradient(70% 50% at 0% 25%, rgba(99, 29, 45, 0.06), transparent 60%),
+    radial-gradient(85% 55% at 95% 0%, rgba(182, 137, 69, 0.14), transparent 62%),
+    radial-gradient(75% 50% at 0% 85%, rgba(99, 29, 45, 0.06), transparent 60%),
     var(--bg);
 }
 
+/* Halo circular dourado sutil remetendo ao letreiro iluminado do studio */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 280px;
+  height: 280px;
+  right: -115px;
+  top: -120px;
+  border: 1px solid rgba(182, 137, 69, 0.34);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 246px;
+  height: 246px;
+  right: -98px;
+  top: -103px;
+  border: 1px solid rgba(182, 137, 69, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
 .hero-grid {
-  display: grid;
-  gap: 24px;
-  align-items: center;
+  min-height: calc(100svh - 62px);
+  padding-block: clamp(16px, 3svh, 28px) clamp(20px, 3.4svh, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3.4svh, 30px);
+}
+
+/* Foto do letreiro em HD inteira no topo da primeira tela no mobile */
+.hero-photo {
+  order: -1;
+  margin: 0;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--gold-light);
+  background: #2C1E15;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 199, 157, 0.42);
+  pointer-events: none;
+}
+
+.hero-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.hero-photo figcaption {
+  display: none;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
 }
 
 .hero h1 {
-  font-size: clamp(2.3rem, 9.2vw, 3.9rem);
+  font-size: clamp(2.15rem, 8.8vw, 3.85rem);
   letter-spacing: -0.015em;
   line-height: 1.05;
 }
@@ -288,126 +409,147 @@ section {
 }
 
 .hero p.lead {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
+  line-height: 1.58;
   color: var(--muted);
-  margin: 14px 0 22px;
-  max-width: 38ch;
+  margin: 10px 0 18px;
+  max-width: 36ch;
 }
 
 .hero-cta {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .hero-cta .btn {
   width: 100%;
+  min-height: 50px;
 }
 
-/* Cartão de métricas compacto e alinhado no mobile */
-.hero-meta {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 22px;
-  padding: 14px 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow-sm);
-  text-align: center;
+/* Rodapé enxuto do hero no mobile: nota real + link para serviços numa linha só */
+.hero-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gold-light);
 }
 
-.hero-meta > div {
-  position: relative;
-  padding-inline: 4px;
-}
-
-.hero-meta > div:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  right: -4px;
-  top: 15%;
-  height: 70%;
-  width: 1px;
-  background: var(--line);
-}
-
-.hero-meta b {
-  font-family: var(--display);
-  font-size: 1.32rem;
-  font-weight: 700;
-  color: var(--marsala);
-  display: block;
-  line-height: 1.1;
-}
-
-.hero-meta small {
+.hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
   color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.25;
-  display: block;
-  margin-top: 3px;
 }
 
-/* Fotografia real do studio; dimensões reservadas evitam saltos de layout. */
-.hero-photo { margin: 0; overflow: hidden; border-radius: 160px 160px 20px 20px; border: 1px solid var(--gold-light); background: var(--bg-alt); }
-.hero-photo img { width: 100%; height: 500px; object-fit: cover; object-position: center 48%; }
-.hero-photo figcaption { padding: 12px 20px; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: center; }
-.portrait { margin: 0; overflow: hidden; border-radius: 160px 160px 16px 16px; background: var(--bg-alt); }
-.portrait img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: center 23%; }
+.hero-rating b {
+  color: var(--marsala);
+  font-weight: 700;
+}
 
-/* SERVIÇOS */
+.hero-meta-desktop {
+  display: none;
+}
+
+/* SERVIÇOS — acordeão clean com círculo dourado fino */
 .svc {
   display: grid;
-  gap: 12px;
+  gap: 0;
   grid-template-columns: 1fr;
+  align-items: start;
+  border-top: 1px solid var(--line);
 }
 
 .svc-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.18s ease;
+}
+
+.svc-card[open] {
+  background: var(--bg);
+}
+
+.svc-card summary {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 14px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px 4px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.svc-card:hover {
-  border-color: var(--gold-light);
+.svc-card[open] summary {
+  padding-inline: 14px;
 }
 
-.svc-info {
-  min-width: 0;
+.svc-card summary::-webkit-details-marker {
+  display: none;
 }
 
 .svc-card h3 {
-  font-size: 1.24rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: var(--ink);
 }
 
+.svc-toggle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+  color: var(--marsala);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  flex: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.svc-toggle::before {
+  content: "+";
+}
+
+.svc-card[open] .svc-toggle {
+  background: var(--marsala);
+  border-color: var(--marsala);
+  color: #FFFFFF;
+}
+
+.svc-card[open] .svc-toggle::before {
+  content: "−";
+}
+
+.svc-card .svc-info {
+  padding: 0 14px 18px;
+}
+
 .svc-card p {
-  margin: 4px 0 0;
+  margin: 0 0 12px;
   color: var(--muted);
-  font-size: 0.87rem;
-  line-height: 1.45;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .svc-action {
-  flex: none;
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--marsala);
   background: var(--marsala-soft);
-  padding: 7px 12px;
+  padding: 9px 15px;
   border-radius: 999px;
   text-decoration: none;
-  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -416,68 +558,111 @@ section {
   color: #FFFFFF;
 }
 
-.svc-note {
-  color: var(--muted);
-  font-size: 0.82rem;
-  margin: 16px 0 0;
-}
-
-/* Portfólio: acesso aos trabalhos reais, sem cartões de fotos vazios. */
-.portfolio-callout { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: stretch; }
-.portfolio-callout .sec-head { margin-bottom: 0; }
-
-/* A assinatura e os filetes circulares retomam o letreiro do studio. */
-.brand-lockup { display: inline-flex; flex-direction: column; gap: 7px; }
-.brand-name { display: inline-flex; align-items: baseline; gap: 6px; }
-.brand-descriptor {
-  font-family: var(--body);
-  font-size: 0.48rem;
-  font-weight: 600;
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+/* PORTFÓLIO — DESTAQUE MARSALA + ESMALTES */
 .portfolio-callout {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 0;
-  border-radius: 20px;
-  background: var(--marsala);
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #631D2D 0%, #4A1320 100%);
   color: var(--bg);
+  box-shadow: var(--shadow-md);
 }
+
 .portfolio-callout::before {
   content: "";
   position: absolute;
   z-index: -1;
-  width: 220px;
-  height: 220px;
-  border: 1px solid rgba(223, 199, 157, 0.22);
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(223, 199, 157, 0.24);
   border-radius: 50%;
   right: -90px;
   bottom: -120px;
 }
-.portfolio-callout h2 { color: var(--bg); }
-.portfolio-callout .sec-head h2 em,
-.portfolio-callout .eyebrow { color: var(--gold-light); }
-.portfolio-callout .sec-head p:not(.eyebrow) { color: #F0DFDB; }
-.portfolio-callout .services-link { color: var(--bg); }
-.portfolio-callout a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -5px; }
-.portfolio-image { display: block; min-width: 0; }
-.portfolio-image img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; object-position: center 30%; }
-.portfolio-copy { padding: 36px; align-self: center; }
-.portfolio-copy .services-link { margin-top: 16px; }
 
-/* SOBRE */
+.portfolio-image {
+  display: block;
+  min-width: 0;
+}
+
+.portfolio-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.portfolio-copy {
+  padding: 28px 24px 30px;
+  align-self: center;
+}
+
+.portfolio-callout .sec-head {
+  margin-bottom: 16px;
+}
+
+.portfolio-callout h2 {
+  color: var(--bg);
+}
+
+.portfolio-callout .sec-head h2 em,
+.portfolio-callout .eyebrow {
+  color: var(--gold-light);
+}
+
+.portfolio-callout .eyebrow::before {
+  background: var(--gold-light);
+}
+
+.portfolio-callout .sec-head p:not(.eyebrow) {
+  color: #F0DFDB;
+}
+
+.portfolio-callout .services-link {
+  color: #FFFFFF;
+  border-bottom-color: rgba(223, 199, 157, 0.55);
+}
+
+/* SOBRE — retrato em arco com enquadramento limpo no rosto */
 .about {
   display: grid;
-  gap: 22px;
+  gap: 28px;
   align-items: center;
 }
 
+.portrait {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 340px;
+  overflow: hidden;
+  border-radius: 180px 180px 20px 20px;
+  border: 1px solid var(--gold-light);
+  background: var(--bg-alt);
+  box-shadow: var(--shadow-sm);
+}
+
+.portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  height: auto;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1.22);
+  transform-origin: center 16%;
+}
+
 .about-text h2 {
-  font-size: clamp(1.8rem, 6vw, 2.45rem);
-  margin-bottom: 12px;
+  font-size: clamp(1.9rem, 6.5vw, 2.55rem);
+  margin-bottom: 14px;
+}
+
+.about-text h2 em {
+  font-style: italic;
+  color: var(--marsala);
 }
 
 .about-text p {
@@ -499,24 +684,24 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 8px;
-  padding: 8px 14px;
+  margin-top: 10px;
+  padding: 8px 15px;
   border-radius: 999px;
   background: var(--bg-alt);
   border: 1px solid var(--gold-light);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--marsala);
 }
 
-/* AVALIAÇÕES — CARROSSEL MOBILE-FIRST */
+/* AVALIAÇÕES — CARROSSEL */
 .reviews-top {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .reviews-top .sec-head {
@@ -546,7 +731,6 @@ section {
   position: relative;
 }
 
-/* Track com scroll-snap e respiro lateral sem vazar da tela */
 .carousel-track {
   display: flex;
   gap: 14px;
@@ -687,6 +871,12 @@ section {
   height: 18px;
 }
 
+.svc-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 14px 0 0;
+}
+
 /* ONDE FICA */
 .visit {
   display: grid;
@@ -694,11 +884,10 @@ section {
 }
 
 .info-list {
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 6px 18px;
-  box-shadow: var(--shadow-sm);
 }
 
 .info-row {
@@ -717,7 +906,8 @@ section {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--marsala-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
   color: var(--marsala);
   display: flex;
   align-items: center;
@@ -787,7 +977,7 @@ section {
   background: linear-gradient(150deg, #631D2D 0%, #4B1320 100%);
   color: #FFFDF9;
   border-radius: 22px;
-  padding: 32px 22px;
+  padding: 36px 24px;
   text-align: center;
   box-shadow: var(--shadow-md);
   overflow: hidden;
@@ -812,7 +1002,7 @@ section {
 }
 
 .cta-band .eyebrow::before {
-  color: var(--gold-light);
+  background: var(--gold-light);
 }
 
 .cta-band h2 {
@@ -840,7 +1030,7 @@ section {
 
 /* FOOTER */
 footer {
-  padding: 32px 0 96px;
+  padding: 34px 0 calc(40px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
@@ -879,18 +1069,22 @@ footer {
   padding: 12px 14px;
 }
 
-/* DOCK FIXO NO MOBILE */
+/* DOCK FIXO NO MOBILE (só aparece depois de passar o hero) */
 .dock {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 100;
-  padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+  padding: 10px 22px calc(10px + env(safe-area-inset-bottom));
   background: rgba(250, 246, 241, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
+}
+
+.dock[hidden] {
+  display: none;
 }
 
 .dock .btn {
@@ -903,17 +1097,15 @@ footer {
     padding-inline: 28px;
   }
 
-  .hero-cta {
-    flex-direction: row;
-  }
-
-  .hero-cta .btn {
-    width: auto;
-  }
-
   .svc {
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 0 28px;
+    border-top: 0;
+  }
+
+  .svc-card:nth-child(1),
+  .svc-card:nth-child(2) {
+    border-top: 1px solid var(--line);
   }
 
   .carousel-track {
@@ -942,38 +1134,138 @@ footer {
 
 /* DESKTOP (860px+) */
 @media (min-width: 860px) {
-  body {
-    font-size: 16px;
+  html {
+    scroll-padding-top: 84px;
   }
 
-  .nav-links {
-    display: flex;
+  body {
+    font-size: 16px;
   }
 
   .bar {
     height: 70px;
   }
 
+  .nav-links {
+    display: flex;
+  }
+
+  .header-services {
+    display: none;
+  }
+
+  .header-booking {
+    display: inline-flex;
+  }
+
   section {
-    padding-block: 64px;
+    padding-block: 72px;
   }
 
   .hero {
-    padding-block: 56px 68px;
+    padding-block: 0;
   }
 
   .hero-grid {
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 48px;
+    min-height: calc(100svh - 70px);
+    padding-block: 48px;
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 52px;
+    align-items: center;
   }
 
+  .hero-photo {
+    order: 0;
+    border-radius: 170px 170px 22px 22px;
+    background: var(--bg-alt);
+  }
+
+  .hero-photo::after {
+    border-radius: 162px 162px 16px 16px;
+  }
+
+  .hero-photo img {
+    aspect-ratio: 4 / 3.6;
+    object-position: center 22%;
+  }
+
+  .hero-photo figcaption {
+    display: block;
+    padding: 13px 20px;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+
+  .hero p.lead {
+    font-size: 1.02rem;
+    margin: 16px 0 26px;
+  }
+
+  .hero-cta {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .hero-cta .btn {
+    width: auto;
+    padding-inline: 26px;
+  }
+
+  .hero-foot-row {
+    display: none;
+  }
+
+  .hero-meta-desktop {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gold-light);
+  }
+
+  .hero-meta-desktop b {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--marsala);
+    display: block;
+    line-height: 1.1;
+  }
+
+  .hero-meta-desktop small {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  .portfolio-callout {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+
+  .portfolio-image img {
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: 430px;
+  }
+
+  .portfolio-copy {
+    padding: 40px 42px;
+  }
 
   .about {
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 44px;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 52px;
   }
 
-    padding: 44px 32px;
+  .portrait {
+    max-width: 390px;
   }
 
   .carousel-track {
@@ -1016,7 +1308,17 @@ footer {
   }
 
   .dock {
-    display: none;
+    display: none !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .wrap {
+    padding-inline: 18px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
   }
 }
 
@@ -1027,120 +1329,6 @@ footer {
   *, *::before, *::after {
     transition: none !important;
   }
-}
-
-/* Evita que o cabeçalho fixo cubra o título ao clicar no menu */
-html { scroll-padding-top: 86px; }
-
-/* Hierarquia: uma ação principal e links secundários discretos. */
-a:focus-visible, summary:focus-visible, button:focus-visible {
-  outline: 2px solid var(--marsala);
-  outline-offset: 4px;
-}
-.header-services { display: none; }
-.services-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 48px;
-  color: var(--marsala);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-underline-offset: 5px;
-}
-.btn-wa { box-shadow: none; }
-.dock[hidden] { display: none; }
-.dock .btn { min-height: 48px; }
-
-/* Serviços: detalhes sob demanda, inclusive sem JavaScript. */
-.svc { align-items: start; }
-.svc-card { display: block; padding: 0; box-shadow: none; }
-.svc-card summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 68px;
-  padding: 20px;
-  cursor: pointer;
-  list-style: none;
-}
-.svc-card summary::-webkit-details-marker { display: none; }
-.svc-toggle::before { content: "+"; }
-.svc-card[open] .svc-toggle::before { content: "−"; }
-.svc-toggle { color: var(--marsala); font-size: 1.3rem; flex: none; }
-.svc-card .svc-info { padding: 0 20px 20px; }
-.svc-card p { margin: 0 0 12px; }
-.svc-action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: normal; }
-
-@media (max-width: 859px) {
-  .wrap { padding-inline: 24px; }
-  .header-booking { display: none; }
-  .header-services {
-    display: inline-flex; align-items: center; gap: 8px;
-    min-height: 44px; font-size: 0.8rem; font-weight: 600;
-    color: var(--marsala); text-decoration: none;
-  }
-  .bar { height: 68px; }
-  .brand-first { font-size: 1.1rem; }
-  .brand-script { font-size: 1.6rem; }
-  section { padding-block: 48px; }
-  .hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding-block: 48px 42px;
-    background: radial-gradient(ellipse at 100% 0%, #EEE0CE 0%, transparent 65%), var(--bg);
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 240px;
-    height: 240px;
-    right: -115px;
-    top: -145px;
-    border: 1px solid var(--gold-light);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  .hero-grid { display: block; max-width: 608px; }
-  .hero .eyebrow { font-size: 0.6rem; letter-spacing: 0.1em; margin-bottom: 20px; color: #8C652F; }
-  .eyebrow::before { content: none; }
-  .hero .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--gold); }
-  .hero h1 { font-size: clamp(2.35rem, 10vw, 3.5rem); line-height: 1.08; max-width: 16ch; }
-  .hero p.lead { font-size: 0.93rem; line-height: 1.7; margin: 20px 0 28px; max-width: 33ch; }
-  .hero-cta { flex-direction: column; align-items: stretch; gap: 6px; }
-  .hero-cta .btn { width: 100%; min-height: 52px; font-size: 0.88rem; }
-  .hero-meta { display: block; background: none; border: 0; border-radius: 0; box-shadow: none; margin-top: 24px; padding: 20px 0 0; border-top: 1px solid var(--gold-light); text-align: left; }
-  .hero-meta > div:first-child { display: flex; align-items: center; gap: 10px; padding: 0; }
-  .hero-meta > div:not(:first-child) { display: none; }
-  .hero-meta > div::after { content: none !important; }
-  .hero-meta b { font-family: var(--body); font-size: 0.82rem; }
-  .hero-meta small { font-size: 0.75rem; margin: 0; }
-  .sec-head p { font-size: 0.9rem; line-height: 1.7; }
-  .svc { gap: 0; grid-template-columns: 1fr; }
-  .svc-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
-  .svc-card summary { padding: 20px 0; }
-  .svc-card h3 { font-size: 1.25rem; }
-  .svc-card .svc-info { padding: 0 0 20px; }
-  .about { gap: 32px; }
-  .portrait { max-width: 420px; width: 100%; margin-inline: auto; }
-  .carousel-track { margin-inline: -24px; padding-inline: 24px; }
-  .quote { scroll-margin-left: 24px; }
-  .dock { padding-inline: 24px; }
-  .hero-photo { margin-top: 28px; border-radius: 16px; }
-  .hero-photo img { height: auto; aspect-ratio: 4 / 3; object-position: center 40%; }
-  .portfolio-callout { grid-template-columns: 1fr; padding: 0; }
-  .portfolio-image img { height: auto; aspect-ratio: 4 / 3; }
-  .portfolio-copy { padding: 28px 24px; }
-  footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
-}
-@media (max-width: 359px) {
-  .wrap { padding-inline: 20px; }
-  .hero .eyebrow { letter-spacing: 0.06em; }
-  .hero h1 { font-size: 2.2rem; }
 }
 </style>
 </head>
@@ -1168,30 +1356,33 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
 
 <main id="inicio">
 
-  <!-- HERO -->
+  <!-- HERO: primeira tela 100% fechada no celular e desktop -->
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-copy">
         <p class="eyebrow">Nail Designer Master · Amparo, SP</p>
         <h1>Unhas com <em>naturalidade e durabilidade</em>.</h1>
-        <p class="lead">Alongamento e gel com acabamento fino e delicado, feitos para você.</p>
+        <p class="lead">Alongamento, banho de gel e esmaltação com acabamento fino e delicado, feitos para você.</p>
         <div class="hero-cta">
           <a class="btn btn-wa js-wa" href="#">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.69 5.522l-.999 3.648 3.808-.869zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
             Agendar pelo WhatsApp
           </a>
-          <a class="services-link" href="#servicos">Conheça os serviços <span aria-hidden="true">↓</span></a>
+          <div class="hero-foot-row">
+            <span class="hero-rating"><b>5,0 ★</b> · 102 no Google</span>
+            <a class="services-link" href="#servicos">Serviços <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-        <div class="hero-meta">
-          <div><b>5,0★</b><small>102 no Google</small></div>
+        <div class="hero-meta-desktop">
+          <div><b>5,0 ★</b><small>102 avaliações no Google</small></div>
           <div><b>+3 mil</b><small>transformações</small></div>
           <div><b>Seg–Sáb</b><small>8h às 19h</small></div>
         </div>
       </div>
 
       <figure class="hero-photo">
-        <img src="assets/images/studio-daiane-tupina.jpg" width="360" height="640" alt="Letreiro dourado Daiane Tupiná Studio Nail e entrada do espaço" fetchpriority="high" decoding="async">
-        <figcaption>Daiane Tupiná · Studio Nail</figcaption>
+        <img src="assets/images/studio-daiane-tupina.jpg" width="1152" height="864" alt="Letreiro dourado iluminado Daiane Tupiná Studio Nail na fachada do espaço" fetchpriority="high" decoding="async">
+        <figcaption>Galeria 13 · Centro de Amparo, SP</figcaption>
       </figure>
     </div>
   </section>
@@ -1202,7 +1393,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
       <div class="sec-head">
         <p class="eyebrow">Especialidades</p>
         <h2>Atendimento <em>sob medida</em></h2>
-        <p>Escolha um serviço para ver os detalhes e consultar horários.</p>
+        <p>Toque em um serviço para ver os detalhes e consultar horários pelo WhatsApp.</p>
       </div>
       <div class="svc">
         <details class="svc-card">
@@ -1262,9 +1453,9 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
           <div class="sec-head">
             <p class="eyebrow">No universo da Daiane</p>
             <h2>Uma cor, <em>tantas possibilidades</em></h2>
-            <p>Inspire-se nos trabalhos e acompanhe os detalhes do dia a dia no Instagram.</p>
+            <p>Inspire-se nos trabalhos recentes e acompanhe os detalhes do dia a dia no Instagram.</p>
           </div>
-          <a class="services-link" href="https://www.instagram.com/daitupina.unhas" target="_blank" rel="noopener">Ver trabalhos <span aria-hidden="true">↗</span></a>
+          <a class="services-link" href="https://www.instagram.com/daitupina.unhas" target="_blank" rel="noopener">Ver trabalhos no Instagram <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -1274,7 +1465,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
   <section id="sobre" class="section-white">
     <div class="wrap about">
       <figure class="portrait">
-        <img src="assets/images/daiane-tupina.jpg" width="360" height="640" alt="Daiane sorrindo, de avental, no dia a dia do studio" loading="lazy" decoding="async">
+        <img src="assets/images/daiane-tupina.jpg" width="360" height="640" alt="Daiane Tupiná sorrindo no studio" loading="lazy" decoding="async">
       </figure>
       <div class="about-text">
         <p class="eyebrow">Quem cuida de você</p>
@@ -1458,8 +1649,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
   <div class="wrap">
     <div class="foot">
       <a href="#inicio" class="brand" aria-label="Daiane Tupiná Studio Nail">
-        <span class="brand-first">Daiane</span>
-        <span class="brand-script">Tupiná</span>
+        <span class="brand-name"><span class="brand-first">Daiane</span><span class="brand-script">Tupiná</span></span>
       </a>
       <div class="foot-links">
         <a href="#servicos">Serviços</a>
@@ -1492,7 +1682,33 @@ document.querySelectorAll(".js-wa").forEach(function (el) {
   el.rel = "noopener";
 });
 
-/* O dock só aparece após a ação inicial sair da tela. Sem JS, fica oculto. */
+/* Abertura sempre no topo + rolagem suave sem sujar URL com #hash */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) {
+  history.replaceState(null, "", location.pathname + location.search);
+}
+window.scrollTo(0, 0);
+window.addEventListener("load", function () {
+  window.scrollTo(0, 0);
+  requestAnimationFrame(function () { window.scrollTo(0, 0); });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+  link.addEventListener("click", function (e) {
+    var id = link.getAttribute("href").slice(1);
+    if (!id) return;
+    var alvo = document.getElementById(id);
+    if (!alvo) return;
+    e.preventDefault();
+    if (id === "inicio") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+});
+
+/* O dock só aparece após o botão principal do hero sair da tela */
 (function () {
   var dock = document.querySelector(".dock");
   var heroAction = document.querySelector(".hero-cta .btn-wa");
@@ -1503,16 +1719,16 @@ document.querySelectorAll(".js-wa").forEach(function (el) {
   function updateDock() { dock.hidden = !passedHero || visible.size > 0; }
   new IntersectionObserver(function (entries) {
     var entry = entries[0];
-    passedHero = entry.boundingClientRect.bottom <= 86;
+    passedHero = entry.boundingClientRect.bottom <= 70;
     updateDock();
-  }, { rootMargin: "-86px 0px 0px 0px", threshold: 0 }).observe(heroAction);
+  }, { rootMargin: "-70px 0px 0px 0px", threshold: 0 }).observe(heroAction);
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) visible.add(entry.target);
       else visible.delete(entry.target);
     });
     updateDock();
-  }, { rootMargin: "-86px 0px 0px 0px", threshold: 0 });
+  }, { rootMargin: "-70px 0px 0px 0px", threshold: 0 });
   alternatives.forEach(function (el) { observer.observe(el); });
 })();
 
@@ -1587,8 +1803,6 @@ document.querySelectorAll(".js-wa").forEach(function (el) {
       setActive(closest);
     }, 60);
   }, { passive: true });
-
-
 })();
 </script>
 </body>
